@@ -1,0 +1,27 @@
+{
+  "name": "model_invoke",
+  "description": "Invoke a language model with a prompt",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "description": "The prompt to send to the model"
+      },
+      "model_type": {
+        "type": "string",
+        "enum": ["local", "remote"],
+        "description": "Model type: local (Ollama) or remote (API)"
+      },
+      "model_name": {
+        "type": "string",
+        "description": "Model name to use"
+      },
+      "api_key": {
+        "type": "string",
+        "description": "API key for remote model (required if model_type is remote)"
+      }
+    },
+    "required": ["prompt", "model_type", "model_name"]
+  }
+}
